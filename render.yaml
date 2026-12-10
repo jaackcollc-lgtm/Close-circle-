@@ -1,0 +1,42 @@
+# Render Blueprint for the CloseCircle API (Dashboard → New → Blueprint).
+# Secrets marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: closecircle-api
+    runtime: node
+    rootDir: backend
+    plan: starter            # free instances sleep, which would skip the 08:00 UTC payout job
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: ENCRYPTION_IV
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: FX_PROVIDER
+        value: exchangerate-api-open
+      - key: FX_API_KEY
+        sync: false
+      - key: BLS_API_KEY
+        sync: false

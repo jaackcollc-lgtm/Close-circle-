@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #f9fafb; color: #111827; }
+
+@layer components {
+  .btn-primary {
+    @apply w-full py-3 px-4 bg-[#1BAEB6] text-white font-semibold rounded-xl hover:bg-[#158e95] active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply w-full py-3 px-4 bg-white text-[#1BAEB6] font-semibold rounded-xl border border-[#1BAEB6] hover:bg-[#e6f7f8] active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2;
+  }
+  .btn-ghost {
+    @apply py-2 px-3 text-gray-500 rounded-lg hover:bg-gray-100 active:scale-[0.98] transition-all duration-150 flex items-center gap-1;
+  }
+  .input {
+    @apply w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1BAEB6] focus:border-transparent transition-all;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}

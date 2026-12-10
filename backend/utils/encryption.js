@@ -1,0 +1,19 @@
+const crypto = require("crypto");
+const config = require("../config/envConfig");
+
+const algorithm = "aes-256-cbc";
+const key = crypto
+  .createHash("sha256")
+  .update(config.encryptionKey)
+  .digest("base64")
+  .substr(0, 32);
+const iv = Buffer.from(config.encryptionIv, "hex");
+
+const encrypt = (text) => {
+  let cipher = crypto.createCipheriv(algorithm, Buffer.from(key), iv);
+  let encrypted = cipher.update(text);
+  encrypted = Buffer.concat([encrypted, cipher.final()]);
+  return encrypted.toString("hex");
+};
+
+module.exports = { encrypt };
