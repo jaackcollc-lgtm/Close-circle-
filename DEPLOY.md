@@ -34,12 +34,11 @@ a value the next one needs. Keep a private note of every key; never paste them i
 2. **New → Blueprint** → pick this repo and branch. Render reads `render.yaml` and creates `closecircle-api`.
 3. Fill in the values it asks for:
    - **MONGO_URI**, **STRIPE_SECRET_KEY**, the three **TWILIO_** values (steps 1–3)
-   - **ENCRYPTION_IV**: 32 hex characters. Make one: `node -e "console.log(require('crypto').randomBytes(16).toString('hex'))"`
    - **FRONTEND_URL**: leave as `http://localhost:3000` for now; you set it in step 6
    - **ADMIN_EMAILS**: your own login email (comma-separate several). Those accounts can open
      `/admin` on the website to look up any member.
    - **BLS_API_KEY** (optional): free at data.bls.gov/registrationEngine
-   - JWT_SECRET and ENCRYPTION_KEY are generated for you.
+   - JWT_SECRET, ENCRYPTION_KEY and ENCRYPTION_IV are generated for you.
 4. Deploy. When it's live, open `https://closecircle-api.onrender.com/` (your URL may differ):
    it should show `{"status":"ok","service":"CloseCircle API"}`.
 5. Back in Stripe: **Developers → Webhooks → Add endpoint**:

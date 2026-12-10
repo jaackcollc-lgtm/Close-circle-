@@ -7,7 +7,8 @@ const key = crypto
   .update(config.encryptionKey)
   .digest("base64")
   .substr(0, 32);
-const iv = Buffer.from(config.encryptionIv, "hex");
+// Any random string works (Render generates one); hashed to the 16 bytes AES needs
+const iv = crypto.createHash("md5").update(config.encryptionIv).digest();
 
 const decrypt = (text) => {
   let encryptedText = Buffer.from(text, "hex");
